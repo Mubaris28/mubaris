@@ -4,21 +4,20 @@
 <meta name="description" content="Web and mobile development in Quatre Bornes, Mauritius. Explore Muhammed Mubaris’s production websites, apps and interactive concepts.">
 <link rel="stylesheet" href="style.css"><script defer src="motion.js"></script></head>
 <body id="top"><div id="progress"></div>
-<header><a class="brand" href="#top" aria-label="Muhammed Mubaris home">MM<i>.</i></a>
-<nav><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a></nav>
-<a class="pill" href="#contact">Let’s talk <b>↗</b></a></header>
 <main>
-<section class="hero">
-<div class="intro"><small><em></em> Available for work in Mauritius</small>
-<h1><span>Muhammed</span><span>Mubaris<i>.</i></span></h1>
-<div class="role">Full Stack Developer</div>
-<p>I build web and mobile applications for businesses in Mauritius and the UAE.</p>
-<div class="actions"><a href="#work" class="pill">View work <b>↓</b></a><a class="download" href="resume.pdf" download="Muhammed-Mubaris.pdf">Résumé <b>⤓</b></a></div></div>
-<div class="portrait"><div class="crop"><img src="images/mub-blck.jpg" alt="Muhammed Mubaris" fetchpriority="high"></div>
-<a class="seal" href="#work" aria-label="Scroll to selected work"><svg viewBox="0 0 120 120"><defs><path id="circle" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><text><textPath href="#circle" textLength="281">SCROLL TO EXPLORE ✳ SCROLL TO EXPLORE ✳ </textPath></text></svg>↘</a></div></section>
-<aside><span>◎ &nbsp; Quatre Bornes, Mauritius &nbsp; <time></time></span><div><a href="https://linkedin.com/in/muhammed-mubaris-7bb076224">LinkedIn ↗</a><a href="https://github.com/Mubaris28">GitHub ↗</a></div></aside>
-<section id="work"><small>01 / Portfolio</small><h2>Selected work<i>.</i></h2>
-<div class="filters"><button aria-pressed="true">Featured</button><button aria-pressed="false">Production</button><button aria-pressed="false">Concepts & apps</button><button aria-pressed="false">All (15)</button></div>
+<section class="stage">
+<canvas aria-hidden="true"></canvas>
+<header><a class="mark" href="#top" aria-label="Home"><svg viewBox="0 0 90 54"><path d="M3 42Q30 -9 26 12L16 43Q52 -12 45 12L34 44Q74 -10 65 14L53 44Q89 -1 83 16L74 41Q73 47 88 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg></a>
+<nav><a href="#work">Work<sup>15</sup></a><a href="#about">About</a><a href="#experience">Experience</a></nav>
+<a class="cv" href="resume.pdf" download>Résumé ↓</a><a class="contact" href="#contact">Get in touch ↗</a></header>
+<div class="name"><small>Full Stack Developer &nbsp; / &nbsp; Web + Mobile</small>
+<h1><span>Muhammed</span> <i>Mubaris</i></h1>
+</div>
+<div class="base"><div>Quatre Bornes, Mauritius<br><time></time> &nbsp; UTC+4</div><a href="#work">Explore work <b>↓</b></a><button id="pause" aria-label="Pause motion">Ⅱ</button></div>
+</section>
+<section id="work"><small>01 &nbsp; / &nbsp; Project archive</small><h2>Selected <i>work</i></h2>
+<div class="filters"><button aria-pressed="true">All (15)</button><button aria-pressed="false">Production (8)</button><button aria-pressed="false">Concepts & apps (7)</button></div>
+<div class="archive"><div class="display"><a id="preview" target="_blank" rel="noopener"><img src="work/0.jpg" alt="Ushtyle"><h3></h3><p></p></a></div>
 <div class="gallery">
 <a class="project" data-group="1" href="https://www.ushtyle.mu/" target="_blank" rel="noopener"><figure><img loading="lazy" src="work/0.jpg" alt="Ushtyle homepage"></figure><small>Fashion retail</small><h3>Ushtyle <b>↗</b></h3><p>Shop clothing and bags with quick add, size guides, a shopping bag and order tracking.</p></a>
 <a class="project" data-group="2" href="https://aquatic-luxury.vercel.app/" target="_blank" rel="noopener"><figure><img loading="lazy" src="work/14.jpg" alt="Aquatic Luxury homepage"></figure><small>Aquarium concept</small><h3>Aquatic Luxury <b>↗</b></h3><p>Discover aquatic species with catalogue filters, care guides and enquiry controls.</p></a>
@@ -35,17 +34,18 @@
 <a class="project" data-group="2" href="https://retailpulse-dashboard-one.vercel.app/" target="_blank" rel="noopener"><figure><img loading="lazy" src="work/9.jpg" alt="RetailPulse homepage"></figure><small>Personal dashboard</small><h3>RetailPulse <b>↗</b></h3><p>A retail operations dashboard built as a personal project and deployed on Vercel.</p></a>
 <a class="project" data-group="2" href="https://superu-ljdo-seven.vercel.app/" target="_blank" rel="noopener"><figure><img loading="lazy" src="work/10.jpg" alt="Super U homepage"></figure><small>Supermarket concept</small><h3>Super U <b>↗</b></h3><p>Browse offers, recipes and digital brochures in English or French, build a shopping list and find a store.</p></a>
 <a class="project" data-group="2" href="https://maurizen.vercel.app/" target="_blank" rel="noopener"><figure><img loading="lazy" src="work/12.jpg" alt="Maurizen homepage"></figure><small>Showroom concept</small><h3>Maurizen <b>↗</b></h3><p>Explore a catalogue of Zen statues by room and category.</p></a>
-</div><button id="more">View all 15 projects ↓</button></section>
-<section id="about"><small>02 / About</small><h2>Behind the work<i>.</i></h2>
-<div class="split"><div><h3>Three years building for web and mobile.</h3><p>Based in Quatre Bornes, I take projects from Figma wireframes to production and stay involved after launch. I work closely with designers, marketers and developers to solve problems across the interface, APIs and database.</p><p>I’m looking for full stack opportunities in Mauritius.</p></div>
+</div></div></section>
+<section id="about"><small>02 / About</small><h2>About <i>me</i></h2>
+<div class="split"><div><img class="photo" loading="lazy" src="images/mub-blck.jpg" alt="Muhammed Mubaris"><h3>Three years building for web and mobile.</h3><p>I’m Muhammed, a full stack developer based in Quatre Bornes. At Flash Communications I work with designers and marketers on everything from fashion storefronts to internal tools. I take a project from the first Figma wireframe through launch and keep it running afterwards.</p><p>I’ve built web and mobile applications for businesses in Mauritius and the UAE. I’m open to full stack roles in Mauritius.</p><a class="download" href="resume.pdf" download="Muhammed-Mubaris.pdf">Download résumé ↓</a></div>
 <div><article><strong>Frontend</strong><p>JavaScript (ES6+), React.js, Next.js, JSX, HTML5, CSS3, Sass/SCSS, Bootstrap, jQuery, responsive web design</p></article>
 <article><strong>Mobile</strong><p>React Native, Expo, cross-platform Android and iOS development, authentication and real-time features</p></article>
 <article><strong>Backend & databases</strong><p>Node.js, Python, Django, REST APIs, SQL, MySQL, PostgreSQL</p></article>
 <article><strong>Design & workflow</strong><p>Git, GitHub, Figma (wireframing, Auto Layout, UI/UX design), production deployments and maintenance</p></article></div></div></section>
-<section id="experience"><small>03 / Career</small><h2>Experience<i>.</i></h2>
+<section id="experience"><small>03 / Career</small><h2><i>Experience</i></h2>
 <article class="split"><small>Apr 2025 — Present</small><div><h3>Full Stack Developer</h3><strong>Flash Communications Ltd · Mauritius</strong>
 <p>I build, deploy and maintain corporate websites, landing pages and internal tools across Flash Group subsidiaries, including updates and bug fixes. I translate creative designs into responsive layouts with React.js, Next.js, JavaScript and CSS.</p><p>I build Android and iOS apps with React Native and Expo, develop Node.js services and integrate REST APIs, authentication and real-time features across web and mobile. I manage changes in Git and coordinate releases with advertising, design and digital marketing teams on tight deadlines.</p></div></article>
 <article class="split"><small>Jul 2023 — Jul 2024</small><div><h3>UI/UX Developer</h3><strong>Smart Strong Solutions · Dubai, UAE</strong><p>I turned Figma mockups into responsive client interfaces with React.js, JavaScript, HTML5, CSS3, Sass/SCSS, Bootstrap and jQuery. I worked directly with stakeholders on revisions, kept layouts consistent across devices and supported database features with SQL.</p></div></article>
 <article class="split"><small>Education & languages</small><div><h3>Bachelor of Technology</h3><strong>Computer Science Engineering</strong><p>Bir Tikendrajit University · Graduated 2024 · CGPA 7.00</p><p>English · Full professional proficiency<br>Malayalam · Native or bilingual proficiency</p></div></article></section></main>
-<footer id="contact"><small>04 / Contact</small><h2>Let’s talk<i>.</i></h2><a href="mailto:mubarismuhammed33@gmail.com">mubarismuhammed33@gmail.com ↗</a><br><a href="tel:+23057904684">+230 57904684</a>
+<footer id="contact"><small>04 / Contact</small><h2>Let’s <i>talk</i></h2><a href="mailto:mubarismuhammed33@gmail.com">mubarismuhammed33@gmail.com ↗</a><br><a href="tel:+23057904684">+230 57904684</a>
 <aside><div><a href="https://linkedin.com/in/muhammed-mubaris-7bb076224">LinkedIn ↗</a><a href="https://github.com/Mubaris28">GitHub ↗</a></div><a href="#top">Back to top ↑</a></aside></footer></body></html>
+
