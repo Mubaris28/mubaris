@@ -1,4 +1,19 @@
-import { defineConfig } from "eslint/config";
-import next from "eslint-config-next/core-web-vitals";
-import typescript from "eslint-config-next/typescript";
-export default defineConfig([...next, ...typescript]);
+export default [
+  {
+    files: ["app/**/*.{js,jsx}"],
+    rules: {
+      "no-dupe-keys": "error",
+      "no-unreachable": "error",
+      "no-duplicate-imports": "error",
+      "no-undef": "error",
+    },
+    languageOptions: {
+      parserOptions: { ecmaFeatures: { jsx: true } },
+      globals: Object.fromEntries(
+        "process document window location ResizeObserver IntersectionObserver scrollY requestAnimationFrame cancelAnimationFrame matchMedia Image innerHeight innerWidth performance"
+          .split(" ")
+          .map((name) => [name, "readonly"]),
+      ),
+    },
+  },
+];

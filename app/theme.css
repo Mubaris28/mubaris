@@ -1,0 +1,535 @@
+@import "@fontsource/fraunces/latin-900.css";
+body {
+  background: #ffe39a;
+  color: #582008;
+  --paper: #fff0cc;
+  --shadow: 0 0.35em 0.7em #8b450832;
+  font-weight: 600;
+}
+main {
+  background: radial-gradient(ellipse at center, #fff1bf66, transparent 72%) 0
+    0/100% 100svh;
+}
+h1,
+h2,
+h3,
+b,
+.card span,
+.more,
+.cta,
+nav,
+.years {
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  min-height: 460px;
+  text-align: center;
+}
+.identity {
+  position: relative;
+  z-index: 1;
+}
+h1 {
+  width: min(90vw, 127svh);
+  margin: auto;
+}
+h1 svg {
+  display: block;
+  fill: currentColor;
+  width: 100%;
+  font-size: 100px;
+  overflow: visible;
+}
+h1 span {
+  position: absolute;
+  clip-path: inset(100%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.identity b {
+  display: block;
+  font-size: min(3.5vw, 4.6svh);
+  margin-top: -5.5%;
+  line-height: 1.1;
+}
+.identity p {
+  font-size: clamp(14px, 1.35vw, 2.2svh);
+  margin-top: 0.4em;
+}
+.landscape {
+  position: relative;
+  width: min(96vw, 96svh);
+  transform-origin: 56.82% 45.65%;
+}
+.landscape picture img {
+  height:auto;
+  width: 100%;
+}
+.screen {
+  position: absolute;
+  top: 43.8%;
+  left: 54.85%;
+  width: 3.94%;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  width: min(80vw, 120svh);
+  font-size: min(3.1vw, 4svh);
+  z-index: 1;
+}
+nav a {
+  transition: transform 0.25s;
+}
+nav a:hover {
+  transform: translateY(-4px);
+}
+.pad {
+  padding: 3.5vw 6vw;
+}
+h2 {
+  font-size: clamp(40px, 6vw, 130px);
+  text-align: center;
+  margin-bottom: 0.6em;
+}
+.caption h2,
+.bio h2 {
+  text-align: left;
+  font-size: 3vw;
+}
+.caption h3 {
+  font-size: 5.4vw;
+  margin: 0.25em 0;
+}
+.target,
+.flying {
+  border: clamp(5px, 0.8vw, 14px) solid #fff3ce;
+  border-radius: 1.8vw;
+  box-shadow:
+    0 0.5em 0 #ae6524,
+    var(--shadow);
+}
+.cta,
+.more,
+.contacts a:nth-child(n + 4) {
+  border-radius: 3em;
+  background: #702608;
+  color: var(--paper);
+  padding: 0.8em 1.5em;
+  box-shadow:
+    inset 0 2px 1px #ffffff4d,
+    0 4px 0 #421200,
+    var(--shadow);
+}
+.gallery {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5vw 3vw;
+}
+.card {
+  background: var(--paper);
+  padding: 1vw 1vw 1.4vw;
+  position: relative;
+  box-shadow: var(--shadow);
+  text-align: center;
+  rotate: -3deg;
+  transition:
+    rotate 0.4s,
+    translate 0.4s;
+}
+.card:nth-child(even) {
+  rotate: 2.5deg;
+}
+.card:before {
+  content: "";
+  position: absolute;
+  left: 47%;
+  top: -0.4em;
+  width: 1em;
+  height: 1em;
+  background: radial-gradient(circle at 30% 20%, #ffcc81, #b6460b 50%, #632509);
+  border-radius: 50%;
+  box-shadow: 0 4px 4px #663000aa;
+}
+.card:hover,
+.card:focus {
+  rotate: 0deg;
+  translate: 0 -10px;
+  z-index: 2;
+}
+.card span {
+  display: block;
+  font-size: 1.85vw;
+  margin-top: 0.55em;
+}
+.card small {
+  display: none;
+}
+.card img {
+  aspect-ratio: 1.6;
+}
+.more,
+.experience > .cta {
+  display: block;
+  margin: 3em auto 0;
+  width: fit-content;
+  transition: transform 0.25s;
+}
+.more:hover {
+  transform: translateY(-5px);
+}
+#about {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  column-gap: 5vw;
+  align-items: center;
+}
+.desk {
+  grid-row: span 2;
+  width: 100%;
+}
+.bio h3 {
+  font-size: 3.6vw;
+}
+.years {
+  font-size: 1.4em;
+}
+article,
+.education > div {
+  padding: 2.2vw;
+  background: linear-gradient(150deg, #fff6df, #ffe7b4);
+  border-radius: 1.6em 1em 1.8em 1.1em;
+  box-shadow:
+    inset 0 -4px 2px #ca8a4144,
+    inset 0 3px 2px #fff8,
+    var(--shadow);
+}
+header b,
+.education b {
+  font-size: 2vw;
+  display: block;
+  margin-bottom: 0.3em;
+}
+small {
+  font-size: 1em;
+}
+.jobs,
+.education {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3vw;
+}
+.road {
+  width: 100%;
+}
+.jobs {
+  margin-top: -2vw;
+  position: relative;
+}
+.education h2 {
+  font-size: 2.8vw;
+  text-align: left;
+}
+footer {
+  display: flex;
+  gap: 4vw;
+  align-items: center;
+}
+.post {
+  width: 36%;
+}
+footer h2 {
+  text-align: left;
+  font-size: 9vw;
+  margin-bottom: 0.25em;
+}
+.contacts {
+  justify-content: start;
+}
+.contacts a:nth-child(-n + 3) {
+  font-size: 1.4em;
+  flex-basis: 100%;
+}
+@media (max-width: 760px) {
+  .intro {
+    padding: 2svh 0;
+  }
+  h1 svg {
+    display: none;
+  }
+  h1 span {
+    display: block;
+    position: static;
+    clip-path: none;
+    width: 100%;
+    height: auto;
+    font-size: min(15vw, 9svh);
+    letter-spacing: -0.075em;
+    line-height: 0.95;
+    padding: 0.06em;
+  }
+  .identity b {
+    font-size: min(7vw, 4.2svh);
+    margin-top: 0.2em;
+  }
+  .identity p {
+    max-width: 25ch;
+    margin: 0.65em auto 0;
+    font-size: min(4vw, 2.4svh);
+  }
+  .landscape {
+    width: min(97vw, 59svh);
+  }
+  nav {
+    display: grid;
+    gap: 1svh;
+    width: 68%;
+    font-size: min(5.8vw, 3svh);
+  }
+  nav a {
+    padding: 0.38em 0;
+    background: linear-gradient(#ffc46c, #f6ab56);
+    border-radius: 12px;
+    box-shadow:
+      inset 0 3px 1px #ffdaa0,
+      0 3px 0 #a6541e,
+      var(--shadow);
+  }
+  .pad {
+    padding: 42px 5vw;
+  }
+  .caption h2,
+  .bio h2,
+  .education h2 {
+    font-size: 7vw;
+  }
+  .caption h3 {
+    font-size: 11vw;
+  }
+  .gallery {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 6vw 2vw;
+  }
+  .card {
+    padding: 1.2vw 1.2vw 2vw;
+  }
+  .card span {
+    font-size: 3.35vw;
+  }
+  #about,
+  .jobs,
+  .education,
+  .columns {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .bio h3 {
+    font-size: 8vw;
+  }
+  article,
+  .education > div {
+    padding: 6vw;
+  }
+  header b,
+  .education b {
+    font-size: 6vw;
+  }
+  .road {
+    margin-bottom: 20px;
+  }
+  footer {
+    flex-direction: column;
+  }
+  .post {
+    width: 50%;
+  }
+  footer h2 {
+    font-size: 15vw;
+    text-align: center;
+  }
+  .contacts {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1em 0.5em;
+    text-align: center;
+  }
+  .contacts a:nth-child(-n + 3) {
+    font-size: 5vw;
+  }
+  .contacts a:nth-child(n + 4) {
+    padding: 0.75em;
+    font-size: 14px;
+  }
+}
+@media (max-height: 480px) {
+  .intro {
+    min-height: 620px;
+  }
+  .landscape {
+    width: min(80vw, 460px);
+  }
+}
+@media (max-width: 760px) {
+  nav {
+    justify-content: stretch;
+    grid-template-columns: 1fr;
+  }
+  nav a {
+    position: relative;
+  }
+  nav a:after,
+  nav a:before {
+    content: "";
+    position: absolute;
+    width: 0.32em;
+    height: 0.32em;
+    top: 42%;
+    left: 8%;
+    border-radius: 50%;
+    box-shadow: inset 0 2px 2px #562407;
+    background: #a95523;
+  }
+  nav a:after {
+    left: auto;
+    right: 8%;
+  }
+}
+@media (min-width: 761px) and (max-width: 1040px) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gallery {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .card span,
+  header b,
+  .education b {
+    font-size: 2.7vw;
+  }
+}
+
+.landscape::before {
+  content: "";
+  position: absolute;
+  inset: 85% 5% -4%;
+  background: radial-gradient(ellipse, #9e550867, transparent 70%);
+  z-index: -1;
+}
+
+.desk,.road {position:relative}
+.desk > img:first-child,.road img {width:100%;height:auto}
+.desk .display {position:absolute;left:38.65%;top:40.9%;width:19.8%;height:16.4%;object-fit:cover;border-radius:3%}
+.desk span {position:absolute;inset:31% 22% 43% 56%;background:radial-gradient(#ffdd7199,transparent 70%);pointer-events:none}
+.road svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.road path {fill:none;stroke:#ffe69d;stroke-width:12;stroke-linecap:round;stroke-dasharray:30 1200;filter:drop-shadow(0 0 6px #ff9922)}
+.jobs {margin-top:-.8vw}
+.jobs article p,.columns article p {margin-bottom:0}
+.card:before {z-index:1;left:50%;translate:-50% 0;width:clamp(8px,1.3vw,22px);height:auto;aspect-ratio:1;top:-.35vw}
+.card span {text-wrap:balance}
+.breeze {display:none}
+@media(prefers-reduced-motion:no-preference) {
+ .landscape picture img {clip-path:polygon(0 34%,14% 34%,18% 26%,29% 26%,34% 20%,34% 0,69% 0,69% 20%,78% 18%,84% 20%,86% 27%,100% 27%,100% 100%,0 100%)}
+ .breeze,.breeze img {display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+ .west {clip-path:polygon(0 0,34% 0,34% 21%,29% 27%,18% 27%,14% 35%,0 35%);transform-origin:18% 28%;animation:wind 4s ease-in-out infinite alternate}
+ .east {clip-path:polygon(69% 0,100% 0,100% 28%,86% 28%,84% 21%,78% 19%,69% 21%);transform-origin:80% 22%;animation:wind 3.1s -2s ease-in-out infinite alternate-reverse}
+ .tide {clip-path:polygon(36% 78%,45% 74%,61% 80%,47% 84%,36% 84%);animation:current 3s ease-in-out infinite alternate}
+
+
+ .desk span {animation:light 3s ease-in-out infinite alternate}
+ .road.shown path {animation:travel 5s linear infinite}
+ .post.shown img {animation:float 4s ease-in-out infinite alternate}
+ .identity h1,nav a {animation:reveal .85s backwards}
+ nav a {animation-delay:.25s}
+ .card.observe {transition:transform .65s,opacity .55s,rotate .35s,translate .35s;transform-origin:50% 0}
+ .card.observe:not(.shown):not(:focus) {transform:translateY(38px) rotate(-7deg) scale(.94)}
+ .card.shown:hover,.card.shown:focus-visible {transition-delay:0s}
+ .card:hover img {transform:scale(1.035)}
+ article {transition:translate .35s}
+ article:hover {translate:0 -5px}
+}
+@keyframes wind {from{transform:skewX(-3deg)}to{transform:skewX(3deg)}}
+@keyframes current {from{transform:translateX(-.18%);opacity:.72}to{transform:translateX(.25%);opacity:1}}
+
+
+@keyframes travel {to{stroke-dashoffset:-1230}}
+@keyframes light {from{opacity:.22}to{opacity:.92}}
+@keyframes float {to{transform:translateY(-3%) rotate(2deg)}}
+@media(max-width:760px){
+ .jobs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2vw}
+ .jobs article {padding:3vw;font-size:clamp(13px,3.45vw,17px);overflow-wrap:anywhere}
+ .jobs header b {font-size:4.3vw}
+ .road {margin-bottom:0}
+ .card span {font-size:clamp(12px,3.4vw,20px)}
+}
+@media(prefers-reduced-motion:reduce){.road svg{display:none}}
+
+.breeze[hidden] {display:none}
+
+
+
+.gallery {grid-template-columns:repeat(4,minmax(0,1fr));gap:4vw 2.4vw}
+.card span {font-size:clamp(14px,1.7vw,32px)}
+@media(max-width:760px){
+ .gallery {gap:5vw 1.5vw}
+ .card {padding:1vw}
+ .card span {font-size:clamp(10px,2.8vw,17px)}
+}
+
+
+
+
+.sliderNav {display:none}
+@media(max-width:760px) {
+  #projects .more {display:none}
+  #projects h2 {margin-bottom:0}
+  #wall {
+    display:flex; overflow-x:auto;scroll-snap-type:x mandatory;
+    overscroll-behavior-x:contain;scrollbar-width:none;
+    padding:7vw 5vw;gap:10vw;position:relative;
+  }
+  #wall .card {
+    flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;
+    padding:3vw 3vw 5vw;rotate:-1.5deg;transition-delay:0s;
+    opacity:1;transform:none;translate:none;
+  }
+  #wall .card:nth-child(even){rotate:1.5deg}
+  #wall .card span {font-size:clamp(22px,6vw,34px)}
+  #wall .card:before {width:16px;top:-5px}
+  .sliderNav {display:flex;justify-content:center;align-items:center;gap:22px;font-variant-numeric:tabular-nums}
+  .sliderNav button {background:#702608;color:var(--paper);width:46px;height:46px;border-radius:50%;font-size:24px}
+  .sliderNav button:disabled {opacity:.35;cursor:default}
+}
+@media(prefers-reduced-motion:no-preference){#wall {scroll-behavior:smooth}}
+
+.landscape {will-change:transform}
+.landscape.busy .breeze {display:none}
+.landscape.busy picture img {clip-path:none}
+.landscape picture {display:block;aspect-ratio:3/2}
+.landscape picture img {
+  width:3072px;
+  max-width:none;
+  transform-origin:0 0;
+  transform:scale(var(--island-scale,1));
+  will-change:transform;
+}
+.landscape:not([style]) picture img {width:100%;transform:none}
+
+.flying {width:clamp(1200px,90vw,1640px)}
+.landscape picture img {position:absolute;left:0;top:0}
+.landscape picture {width:100%}
+
+.bio p {line-height:1.58;max-width:52ch}
+#about .years {display:flex;align-items:baseline;flex-wrap:wrap;gap:.24em;font-size:clamp(19px,1.75vw,32px)}
+.years strong{font-size:1.65em}
+.years span{font-family:"Inter Tight Variable",sans-serif;font-size:.78em;font-weight:600;letter-spacing:0}
+@media(max-width:760px){#about .years{justify-content:center;text-align:center}.years span{flex-basis:100%}.contacts a[href^="mailto:"]{font-size:min(4.7vw,22px)}}
