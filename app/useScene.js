@@ -23,7 +23,28 @@ export default function useScene(ref, id) {
     );
     let frame, travel, start, from, to, width, height, last;
 
+    const lagoon = get(".lagoon");
+    let pitch = 0,
+      yaw = 0,
+      goalPitch = 0,
+      goalYaw = 0,
+      previous = 0;
+    function move(event) {
+      if (reduced.matches || last || !event.isPrimary) return;
+      const box = land.getBoundingClientRect();
+      goalPitch = (0.5 - (event.clientY - box.top) / box.height) * 15;
+      goalYaw = ((event.clientX - box.left) / box.width - 0.5) * 23;
+      schedule();
+    }
+    function release() {
+      goalPitch = goalYaw = 0;
+      if (pitch || yaw) schedule();
+    }
+    function up(event) {
+      if (event.pointerType !== "mouse") release();
+    }
     function measure() {
+      pitch = yaw = goalPitch = goalYaw = 0;
       cancelAnimationFrame(frame);
       last = undefined;
       land.style.transform = feature.style.transform = "";
@@ -69,7 +90,25 @@ export default function useScene(ref, id) {
       frame = 0;
       const offset = scrollY - start;
       const t = reduced.matches ? 0 : Math.max(0, Math.min(1, offset / travel));
-      if (last === t) return;
+      if (t || reduced.matches) goalPitch = goalYaw = 0;
+      if (last === t && pitch === goalPitch && yaw === goalYaw) return;
+      const now = performance.now();
+      const ease = 1 - Math.exp(-Math.min(now - previous, 32) / 90);
+      previous = now;
+      pitch = mix(pitch, goalPitch, ease);
+      yaw = mix(yaw, goalYaw, ease);
+      if (
+        Math.abs(pitch - goalPitch) + Math.abs(yaw - goalYaw) < 0.015 ||
+        t >= 0.1
+      ) {
+        pitch = goalPitch;
+        yaw = goalYaw;
+      } else schedule();
+      const flat = 1 - progress(t, 0, 0.1);
+      land.dataset.turn = (yaw * flat * Math.PI) / 180;
+      land.classList.toggle("at-rest", t === 0);
+      lagoon.style.opacity = flat;
+      lagoon.style.visibility = flat ? "visible" : "hidden";
       last = t;
       const active = t > 0 && t < 1;
       const dock = progress(t, 0.635, 0.9);
@@ -82,6 +121,9 @@ export default function useScene(ref, id) {
       land.style.transform = active
         ? "translate3d(" + dx + "px," + dy + "px,0) scale(" + zoom + ")"
         : "";
+      if (pitch || yaw) {
+        land.style.transform += ` perspective(${Math.max(750, width * 0.8)}px) rotateX(${pitch * flat}deg) rotateY(${yaw * flat}deg)`;
+      }
       intro.style.opacity = 1 - progress(t, 0.4, 0.62);
       get(".identity").style.opacity = get("nav").style.opacity =
         1 - progress(t, 0, 0.18);
@@ -121,12 +163,22 @@ export default function useScene(ref, id) {
     function schedule() {
       if (!frame) frame = requestAnimationFrame(draw);
     }
+    land.addEventListener("pointermove", move);
+    land.addEventListener("pointerdown", move);
+    land.addEventListener("pointerleave", release);
+    land.addEventListener("pointerup", up);
+    land.addEventListener("pointercancel", release);
     const observer = new ResizeObserver(measure);
     for (const el of [stage, land, source, work, target]) observer.observe(el);
     window.addEventListener("scroll", schedule, { passive: true });
     reduced.addEventListener("change", measure);
     measure();
     return () => {
+      land.removeEventListener("pointermove", move);
+      land.removeEventListener("pointerdown", move);
+      land.removeEventListener("pointerleave", release);
+      land.removeEventListener("pointerup", up);
+      land.removeEventListener("pointercancel", release);
       observer.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);

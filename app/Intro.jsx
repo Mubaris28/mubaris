@@ -1,5 +1,6 @@
 import { basePath } from "./paths";
 import { useRef } from "react";
+import Lagoon from "./Lagoon";
 import Feature from "./Feature";
 import useScene from "./useScene";
 
@@ -48,6 +49,7 @@ export default function Intro({ project }) {
                 fetchPriority="high"
               />
             </picture>
+            <Lagoon />
             <img
               className="screen"
               src={`${basePath}/retina/${project.id}.jpg.webp`}
