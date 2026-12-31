@@ -27,6 +27,8 @@ const skills = [
     "GitHub, wireframing, Auto Layout, UI/UX design, deployment and maintenance",
   ],
 ];
+const leylak = projects.find((project) => project.name === "Leylak Tech");
+
 const internships = [
   [
     "Parel Creative",
@@ -232,7 +234,8 @@ export default function Home() {
           <p>
             Today I live in Quatre Bornes, Mauritius. At Flash Communications, I
             work with designers and marketing teams on everything from campaign
-            pages to mobile apps. I also co-founded Leylak Tech in July 2026.
+            pages to mobile apps. I also co-founded{" "}
+            <a href="#leylak">Leylak Tech</a> in July 2026.
           </p>
           <p>
             I care about the moments when someone might get stuck. Can they find
@@ -243,6 +246,35 @@ export default function Home() {
         </div>
         <div className="years rise">
           <strong>3+</strong> years<span> in web and mobile development</span>
+        </div>
+      </section>
+      <section
+        id="leylak"
+        className="pad venture"
+        aria-labelledby="leylak-title"
+      >
+        <div className="rise">
+          <p className="venture-role">Co-Founder · Mauritius</p>
+          <h2 id="leylak-title">Leylak Tech</h2>
+          <p>
+            In July 2026, I co-founded Leylak Tech in Mauritius. We build web
+            and mobile apps for businesses and use AI and automation to simplify
+            everyday work.
+          </p>
+          <p className="venture-date">Self-employed · Jul 2026 – Present</p>
+          <a className="cta" href={leylak.url}>
+            Visit Leylak Tech <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div className="venture-preview rise">
+          <img
+            src={leylak.image}
+            srcSet={basePath + "/retina/" + leylak.id + ".jpg.webp 2x"}
+            alt="Leylak Tech homepage"
+            loading="lazy"
+            width="1440"
+            height="900"
+          />
         </div>
       </section>
       <section className="pad skills">
@@ -261,21 +293,6 @@ export default function Home() {
       </section>
       <section className="pad experience" id="experience">
         <h2 className="rise">Experience</h2>
-        <article className="founder rise">
-          <header>
-            <b>Leylak Tech</b>
-            Co-Founder · Self-employed
-            <br />
-            Mauritius · Jul 2026 – Present
-          </header>
-          <p>
-            I co-founded Leylak Tech in Mauritius. Our studio works on web and
-            mobile applications, AI and automation.
-          </p>
-          <a className="cta" href="https://www.leylak.tech/">
-            Visit Leylak Tech ↗
-          </a>
-        </article>
         <Road />
         <ExperienceCards roles={jobs} />
         <h3 className="internTitle rise">Internships in India</h3>

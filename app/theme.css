@@ -533,22 +533,43 @@ footer h2 {
 .years strong{font-size:1.65em}
 .years span{font-family:"Inter Tight Variable",sans-serif;font-size:.78em;font-weight:600;letter-spacing:0}
 @media(max-width:760px){#about .years{justify-content:center;text-align:center}.years span{flex-basis:100%}.contacts a[href^="mailto:"]{font-size:min(4.7vw,22px)}}
-.founder {
-  display:grid;
-  grid-template-columns: 1fr 1.5fr auto;
-  align-items:center;
-  gap:3vw;
-  margin-bottom:3vw;
-}
-.founder p {margin:0}
-.founder .cta {justify-self:start}
 .internTitle {font-size:clamp(28px,3.5vw,64px);margin:1.5em 0 .75em;text-align:center}
 .jobs.internships {margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw}
 .jobs header div,.jobs small {display:block;margin-top:.25em}
-.jobs p,.founder p {line-height:1.5}
+.jobs p {line-height:1.5}
 @media(max-width:900px){
-  .founder,.experience .jobs {grid-template-columns:1fr;gap:1em}
-  .founder,.experience .jobs article{padding:5vw;font-size:clamp(16px,2vw,20px)}
-  .founder header b,.experience .jobs header b{font-size:clamp(22px,4vw,32px)}
-  .founder {margin-bottom:2em}
+  .experience .jobs {grid-template-columns:1fr;gap:1em}
+  .experience .jobs article{padding:5vw;font-size:clamp(16px,2vw,20px)}
+  .experience .jobs header b{font-size:clamp(22px,4vw,32px)}
+
+}
+.bio a {text-decoration:underline;text-underline-offset:.15em}
+.venture {
+  display:grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  align-items:center;
+  gap:5vw;
+  margin-block:3vw;
+  padding-block:clamp(52px,6vw,110px);
+  background:#fff0cc;
+}
+.venture h2 {text-align:left;font-size:clamp(38px,5.3vw,108px);margin:.15em 0 .35em}
+.venture p {line-height:1.55;max-width:42ch}
+.venture-role {font-weight:750}
+.venture-date {font-size:.9em;margin-top:1em}
+.venture .cta {display:inline-block;margin-top:1.4em}
+.venture-preview img {
+  width:100%;height:auto;
+  border:.55vw solid #fffaf0;
+  border-radius:1.5vw;
+  box-shadow:0 .45vw #ae6524,var(--shadow);
+  rotate:1.5deg;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .venture-preview img {transition:rotate .5s ease}
+  .venture:hover img {rotate:0deg}
+}
+@media(max-width:760px) {
+  .venture {grid-template-columns:1fr;gap:2em}
+  .venture-preview img {border-width:5px;border-radius:14px}
 }
