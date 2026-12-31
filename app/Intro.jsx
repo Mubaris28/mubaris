@@ -29,7 +29,10 @@ export default function Intro({ project }) {
               <span>Muhammed Mubaris</span>
             </h1>
             <b>Full Stack Developer</b>
-            <p>Home is Ernakulam, Kerala. I’m now based in Mauritius.</p>
+            <p className="location">
+              <span>Based in Quatre Bornes, Mauritius</span>
+              <span>From Ernakulam, Kerala, India</span>
+            </p>
           </div>
           <div className="landscape">
             <picture>
@@ -45,16 +48,6 @@ export default function Intro({ project }) {
                 fetchPriority="high"
               />
             </picture>
-            <div className="breeze" aria-hidden="true">
-              {["west", "east", "tide"].map((part) => (
-                <img
-                  key={part}
-                  className={part}
-                  src={basePath + "/retina/island.png.webp"}
-                  alt=""
-                />
-              ))}
-            </div>
             <img
               className="screen"
               src={`${basePath}/retina/${project.id}.jpg.webp`}

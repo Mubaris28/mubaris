@@ -20,18 +20,24 @@ export function Desk() {
     </div>
   );
 }
-export function Road() {
+export function Road({ internships = false }) {
+  const image = basePath + "/studio/" + (internships ? "india" : "experience");
   return (
-    <div className="road rise">
+    <div className={internships ? "road india-road rise" : "road rise"}>
       <img
-        src={basePath + "/road.png"}
-        srcSet={basePath + "/retina/road.png.webp 2x"}
-        alt="A winding road connects Flash Communications in Mauritius on the left with Smart Strong Solutions in Dubai on the right"
+        src={image + ".webp"}
+        srcSet={`${image}-1086.webp 1086w, ${image}.webp 2172w, ${image}-4344.webp 4344w, ${image}-12288.webp 12288w`}
+        sizes="(min-width: 1819px) 1600px, 88vw"
+        width="2172"
+        height="724"
+        alt={internships
+          ? "Three internship desks show interface wireframes, Python development and a storefront connected to a database"
+          : "Code, a dashboard and mobile apps for Flash Communications alongside responsive layouts and wireframes for Smart Strong Solutions"}
         loading="lazy"
       />
-      <svg viewBox="0 0 2160 700" aria-hidden="true">
-        <path d="M1650 560 C1490 520 1390 626 1130 574 S550 550 640 446 Q678 412 585 397" />
-      </svg>
+      {!internships && <svg viewBox="0 0 2172 724" aria-hidden="true">
+        <path d="M1660 560 C1500 555 1380 635 1000 587 S350 522 620 468" />
+      </svg>}
     </div>
   );
 }

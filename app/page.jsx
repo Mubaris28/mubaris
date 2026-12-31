@@ -1,6 +1,7 @@
 "use client";
 import { basePath } from "./paths";
 import { useState, useEffect } from "react";
+import { ProjectsTitle, Hammer, useProjectWall } from "./ProjectWall";
 import Intro from "./Intro";
 import { projects, order } from "./projects";
 import { Desk, Road, Post } from "./Artwork";
@@ -25,6 +26,7 @@ const skills = [
     "AI-assisted video production, animation and 3D mascot design",
   ],
 ];
+const githubProfile = "https://github.com/Mubaris28";
 const leylak = projects.find((project) => project.name === "Leylak Tech");
 
 const internships = [
@@ -34,7 +36,6 @@ const internships = [
     "Ernakulam, Kerala, India",
     "Apr 2023 – Jul 2023",
     "I worked on web interfaces using Figma and HTML5.",
-    "parel",
   ],
   [
     "Shiash Info Solutions Private Limited",
@@ -42,7 +43,6 @@ const internships = [
     "Chennai, India",
     "Sep 2022 – Nov 2022",
     "I worked with Python on the back end and gained experience in front-end web development.",
-    "shiash",
   ],
   [
     "One Team Solutions Edtech Pvt Ltd",
@@ -50,7 +50,6 @@ const internships = [
     "Kochi, Kerala, India",
     "Aug 2022 – Nov 2022",
     "I learned how a web interface connects to a Python back end.",
-    "oneteam",
   ],
 ];
 
@@ -74,17 +73,8 @@ const jobs = [
 function ExperienceCards({ roles, internships = false }) {
   return (
     <div className={internships ? "jobs internships" : "jobs"}>
-      {roles.map(([company, title, place, date, description, logo]) => (
+      {roles.map(([company, title, place, date, description]) => (
         <article className="rise" key={company}>
-          {logo && (
-            <div className="company-logo">
-              <img
-                loading="lazy"
-                src={basePath + "/studio/" + logo + ".png"}
-                alt={company + " logo"}
-              />
-            </div>
-          )}
           <header>
             <b>{company}</b>
             <div>{title}</div>
@@ -121,15 +111,20 @@ export default function Home() {
     wall.scrollTo({ left: stride * index });
   }
   const [expanded, expand] = useState(false);
+  useProjectWall(expanded, mobile);
   useEffect(() => {
     const observer = new IntersectionObserver(
       (items) => {
         for (const item of items)
-          if (item.isIntersecting) item.target.classList.add("shown");
+          if (item.isIntersecting) {
+            item.target.classList.add("shown");
+            observer.unobserve(item.target);
+          }
       },
-      { rootMargin: "0px 0px 40px" },
+      { rootMargin: "0px 0px -3%" },
     );
     document.querySelectorAll(".rise").forEach((el) => {
+      if (el.classList.contains("shown")) return;
       observer.observe(el);
       el.classList.add("observe");
     });
@@ -142,7 +137,7 @@ export default function Home() {
       </a>
       <Intro project={projects[selected]} select={select} />
       <section id="projects" className="pad">
-        <h2 className="rise">Projects</h2>
+        <ProjectsTitle />
         <div
           className="gallery"
           id="wall"
@@ -163,7 +158,7 @@ export default function Home() {
             return (
               <a
                 key={id}
-                className="card rise"
+                className="card"
                 href={p.url}
                 onClick={(e) => {
                   if (e.metaKey || e.ctrlKey) return;
@@ -182,6 +177,7 @@ export default function Home() {
                   alt=""
                   loading="lazy"
                 />
+                <Hammer />
                 <span>{p.name}</span>
                 <small>{p.type}</small>
               </a>
@@ -228,11 +224,14 @@ export default function Home() {
           {expanded ? "Show fewer projects" : "Show 3 more projects"}{" "}
           <span aria-hidden>→</span>
         </button>
+        <a className="github-profile" href={githubProfile} target="_blank" rel="noopener noreferrer">
+          View my GitHub profile <span aria-hidden="true">↗</span>
+        </a>
       </section>
       <section id="about" className="pad">
         <Desk />
         <div className="bio rise">
-          <h2 className="rise">About</h2>
+          <h2>About</h2>
           <h3>Full-stack development across web and mobile</h3>
           <p>
             I’m Muhammed Mubaris, a full-stack developer from Ernakulam, Kerala,
@@ -250,8 +249,8 @@ export default function Home() {
             co-founded <a href="#leylak">Leylak Tech</a>.
           </p>
         </div>
-        <div className="years rise">
-          <strong>3+</strong> years of professional experience
+        <div className="years">
+          <strong>3+</strong>{" "}<span>years of professional experience</span>
         </div>
       </section>
       <section
@@ -262,8 +261,8 @@ export default function Home() {
         <div className="skill-art rise">
           <h2 id="skills-title">Skills</h2>
           <img
-            src={basePath + "/studio/filmmaker.webp"}
-            alt="A miniature hermit crab with a movie camera and clapperboard"
+            src={basePath + "/studio/developer.webp"}
+            alt="A miniature hermit crab showing a mobile app and code on a laptop"
             width="800"
             height="800"
             loading="lazy"
@@ -277,6 +276,24 @@ export default function Home() {
             </div>
           ))}
         </dl>
+      </section>
+      <section id="coco" className="pad mascot-project" aria-labelledby="coco-title">
+        <div className="rise">
+          <p className="venture-role">3D project · Blender</p>
+          <h2 id="coco-title">3D Mascot Creation</h2>
+          <p>Watch the mascot take shape in Blender, from the first rounded forms to the helmet, hands and orange headset rings. The 48-second timelapse ends with a full turn and a Cycles preview.</p>
+          <a className="cta" href={basePath + "/coco/COCO.blend"} download="Mascot.blend">
+            Download Blender file <span aria-hidden="true">↓</span>
+          </a>
+          <small>Mascot.blend · 12 MB</small>
+        </div>
+        <div className="coco-film rise">
+          <video controls playsInline preload="metadata" aria-label="3D mascot creation in Blender, 48-second timelapse"
+            width="1280" height="720"
+            src={basePath + "/coco/making-coco.webm"}>
+            <a href={basePath + "/coco/making-coco.webm"}>Watch the mascot timelapse</a>
+          </video>
+        </div>
       </section>
       <section
         id="leylak"
@@ -313,15 +330,16 @@ export default function Home() {
         <Road />
         <ExperienceCards roles={jobs} />
         <h3 className="internTitle rise">Internships in India</h3>
+        <Road internships />
         <ExperienceCards roles={internships} internships />
         <div className="education rise">
           <div>
-            <h2 className="rise">Education</h2>
+            <h2>Education</h2>
             <b>B.Tech Computer Science Engineering</b>
             <p>Bir Tikendrajit University · 2024 · CGPA 7.00</p>
           </div>
           <div>
-            <h2 className="rise">Languages</h2>
+            <h2>Languages</h2>
             <b>English, Malayalam</b>
             <p>Full professional English · Native Malayalam</p>
           </div>
@@ -333,14 +351,14 @@ export default function Home() {
       <footer id="contact" className="pad">
         <Post />
         <div className="rise">
-          <h2 className="rise">Let’s talk</h2>
+          <h2>Let’s talk</h2>
           <div className="contacts">
             <a href="mailto:mubarismuhammed33@gmail.com">
               mubarismuhammed33@gmail.com
             </a>
             <a href="tel:+23057904684">Mauritius · +230 5790 4684</a>
             <a href="tel:+918606873149">India · +91 86068 73149</a>
-            <a href="https://github.com/Mubaris28">GitHub</a>
+            <a href={githubProfile}>GitHub</a>
             <a href="https://www.linkedin.com/in/muhammed-mubaris-7bb076224/">
               LinkedIn
             </a>

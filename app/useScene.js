@@ -79,7 +79,6 @@ export default function useScene(ref, id) {
       const zoom = 1 + approach * 3.3;
       const dx = (width / 2 - from.x) * approach,
         dy = (height / 2 - from.y) * approach;
-      land.classList.toggle("busy", t > 0.03);
       land.style.transform = active
         ? "translate3d(" + dx + "px," + dy + "px,0) scale(" + zoom + ")"
         : "";

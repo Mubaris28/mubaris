@@ -1,23 +1,33 @@
-/* Shared reading width and gutters */
+/* Full-width sections with clearance for tilted cards and image frames. */
+.github-profile {
+  display: flex;
+  align-items: center;
+  gap: .35em;
+  width: fit-content;
+  min-height: 44px;
+  margin: 1em auto 0;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
 main {
-  --gutter: max(6vw, (100% - 1180px)/2);
+  --gutter: max(clamp(22px, 6vw, 144px), (100% - 1600px) / 2);
   --space: clamp(42px, 5.4vw, 84px);
-  font-size: clamp(16px, 1.15vw, 18px);
+  font-size: clamp(16px, 1.25vw, 25px);
   line-height: 1.52;
 }
 .pad {
   padding: var(--space) var(--gutter);
 }
 h2 {
-  font-size: clamp(38px, 4.8vw, 72px);
+  font-size: clamp(38px, 5.25vw, 110px);
 }
 .bio h2,
 .caption h2,
 .education h2 {
-  font-size: clamp(24px, 2.25vw, 34px);
+  font-size: clamp(24px, 2.5vw, 56px);
 }
 .bio h3 {
-  font-size: clamp(30px, 2.85vw, 44px);
+  font-size: clamp(30px, 3vw, 66px);
   text-wrap: balance;
 }
 #about .years {
@@ -28,7 +38,7 @@ h2 {
   color: #994015;
 }
 .caption h3 {
-  font-size: clamp(34px, 4.2vw, 68px);
+  font-size: clamp(34px, 4.5vw, 96px);
   text-wrap: balance;
 }
 #projects {
@@ -38,13 +48,13 @@ h2 {
   margin-bottom: 0.8em;
 }
 .gallery {
-  gap: clamp(28px, 4vw, 56px) clamp(16px, 2.25vw, 36px);
+  gap: clamp(28px, 4vw, 72px) clamp(16px, 2.25vw, 36px);
 }
 .card {
   padding: clamp(9px, 1vw, 15px);
 }
 .card span {
-  font-size: clamp(15px, 1.45vw, 22px);
+  font-size: clamp(15px, 1.65vw, 34px);
 }
 .venture {
   margin: 0;
@@ -52,7 +62,7 @@ h2 {
   gap: clamp(32px, 5vw, 80px);
 }
 .venture h2 {
-  font-size: clamp(38px, 4.7vw, 70px);
+  font-size: clamp(38px, 5vw, 108px);
 }
 .jobs,
 .education {
@@ -64,59 +74,53 @@ article,
 }
 header b,
 .education b {
-  font-size: clamp(22px, 1.75vw, 28px);
+  font-size: clamp(22px, 1.95vw, 42px);
 }
 .jobs small {
   font-size: 0.91em;
   color: #804225;
 }
-.company-logo {
-  height: 82px;
-  display: flex;
-  align-items: center;
-  margin-bottom: 1.3em;
-}
-.company-logo img {
-  object-fit: contain;
-  object-position: left;
-  width: 100%;
-  height: 100%;
-  max-width: 172px;
-}
-.company-logo img[src$="shiash.png"] {
-  max-width: 150px;
-}
-.company-logo img[src$="parel.png"] {
-  max-width: 160px;
-}
 .internships header b {
-  font-size: clamp(21px, 1.65vw, 26px);
+  font-size: clamp(21px, 1.8vw, 40px);
 }
 footer h2 {
-  font-size: clamp(52px, 6vw, 92px);
+  font-size: clamp(52px, 7vw, 144px);
+}
+#about {
+  column-gap: clamp(32px, 5vw, 72px);
+}
+.education {
+  margin-block: clamp(32px, 4vw, 60px);
+}
+footer {
+  justify-content: center;
+  gap: clamp(28px, 4vw, 64px);
+}
+footer > div {
+  min-width: 0;
 }
 footer .post {
-  max-width: 340px;
+  max-width: 30vw;
 }
 @media (min-width: 761px) {
   h1 {
-    width: min(82vw, 116svh, 1160px);
+    width: min(92vw, 127svh);
   }
   .identity b {
-    font-size: min(3.25vw, 4.3svh, 48px);
+    font-size: min(3.6vw, 4.6svh);
   }
   .landscape {
-    width: min(83vw, 91svh, 1020px);
+    width: min(96vw, 96svh);
   }
   nav {
-    width: min(78vw, 108svh, 1080px);
-    font-size: clamp(22px, min(2.35vw, 3.4svh), 36px);
+    width: min(88vw, 116svh);
+    font-size: clamp(22px, min(2.55vw, 3.6svh), 54px);
   }
+  footer .post { flex-shrink: 0; }
   .contacts a:nth-child(-n + 3) {
-    font-size: clamp(17px, 1.42vw, 23px);
+    font-size: clamp(17px, 1.65vw, 36px);
   }
 }
-/* The screen is registered against the 1536 x 1024 island master. */
 .scene::after {
   content: "";
   display: block;
@@ -126,6 +130,20 @@ footer .post {
 .scene {
   margin-bottom: calc(-1 * var(--tail, 0px));
 }
+.landscape picture {
+  display: block;
+  aspect-ratio: 3 / 2;
+}
+.landscape picture img {
+  position: absolute;
+  inset: 0;
+  width: 3072px;
+  height: auto;
+  max-width: none;
+  transform-origin: 0 0;
+  transform: scale(var(--island-scale, 1));
+}
+.landscape:not([style]) picture img { width: 100%; }
 .screen {
   left: 54.88%;
   top: 43.89%;
@@ -191,7 +209,7 @@ footer .post {
 }
 .skill-row dt {
   font:
-    900 clamp(20px, 1.65vw, 26px)/1.1 Fraunces,
+    900 clamp(20px, 1.8vw, 40px)/1.1 Fraunces,
     Georgia,
     serif;
   letter-spacing: -0.035em;
@@ -215,9 +233,7 @@ footer .post {
   }
 }
 @media (max-width: 760px) {
-  main {
-    --gutter: 6vw;
-  }
+  footer .post { max-width: 52vw; }
   .skills {
     display: block;
   }
@@ -246,13 +262,6 @@ footer .post {
   .caption h3 {
     font-size: clamp(36px, 9.5vw, 54px);
   }
-  .company-logo {
-    height: 64px;
-    margin-bottom: 18px;
-  }
-  .company-logo img {
-    max-width: 135px;
-  }
   #about .years {
     align-self: start;
   }
@@ -271,7 +280,6 @@ footer .post {
 }
 @media (prefers-reduced-motion: no-preference) {
   .skill-row dt,
-  .company-logo img,
   .skill-art img,
   .post,
   .contacts a,
@@ -289,7 +297,6 @@ footer .post {
     transform: translateX(6px);
     color: #a54213;
   }
-  .internships article:hover img,
   .venture-preview:hover img,
   .desk:hover,
   .road:hover {
@@ -304,25 +311,12 @@ footer .post {
   .more:hover {
     transform: translateY(-4px);
   }
-  .skill-row:nth-child(even) {
-    transition-delay: 65ms;
-  }
-  .venture-preview.observe:not(.shown) {
-    transform: translateY(30px) rotate(3deg);
-  }
-  .internships article:nth-child(2) {
-    transition-delay: 70ms;
-  }
-  .internships article:nth-child(3) {
-    transition-delay: 140ms;
-  }
   @supports (animation-timeline: view()) {
     .desk,
     .skill-art img,
     .venture-preview,
     .road,
     .post,
-    .company-logo img,
     .card img {
       animation: drift linear both;
       animation-timeline: view();
@@ -334,7 +328,6 @@ footer .post {
     .skill-art img {
       --depth: 26px;
     }
-    .company-logo img,
     .card img {
       --depth: 5px;
     }
@@ -342,4 +335,185 @@ footer .post {
       --depth: -4px;
     }
   }
+}
+
+.india-road img {
+  aspect-ratio: 4 / 1;
+  object-fit: cover;
+  object-position: center 76%;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .jobs article,
+  .education > div,
+  .card.observe,
+  .venture-preview,
+  .skill-row {
+    transition:
+      opacity .55s ease,
+      transform .65s ease,
+      rotate .4s ease,
+      translate .42s cubic-bezier(.22, 1, .36, 1),
+      scale .42s cubic-bezier(.22, 1, .36, 1),
+      box-shadow .42s ease;
+  }
+  .jobs article:hover,
+  .education > div:hover {
+    translate: 0 -6px;
+    scale: 1.012;
+    box-shadow: inset 0 -4px 2px #ca8a4144, inset 0 3px 2px #fff8,
+      0 16px 26px -9px #9c51094d;
+  }
+  .card:hover,
+  .card:focus-visible {
+    scale: 1.025;
+  }
+  .venture-preview:hover {
+    translate: 0 -5px;
+  }
+  .skill-row:hover {
+    translate: 0 -2px;
+  }
+  .card img {
+    transition: transform .45s ease;
+  }
+}
+
+/* Each landscape rises over the previous section along a curved horizon. */
+#about { --sky: #ffedc1; --sand: #ffdfaa; }
+#skills { --sky: #ffdc96; --sand: #ffe6a9; }
+#leylak { --sky: #fff3d6; --sand: #ffe9bf; }
+#experience { --sky: #ffe09e; --sand: #ffe5a3; }
+#contact { --sky: #ffcf91; --sand: #ffb878; }
+
+main > .pad:not(#projects) {
+  --arc: clamp(22px, 3.5vw, 72px);
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(var(--sky), var(--sand));
+}
+main > .pad:not(#projects)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--arc)) 0 auto;
+  height: calc(var(--arc) + 1px);
+  background: var(--sky);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  pointer-events: none;
+}
+main > section.pad {
+  padding-bottom: calc(var(--space) + clamp(22px, 3.5vw, 72px));
+}
+#coco {
+  --sky: #ffedc4;
+  --sand: #ffda96;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 72px);
+}
+#coco h2 {
+  text-align: left;
+  font-size: clamp(38px, 4.5vw, 82px);
+  margin: .2em 0 .4em;
+}
+#coco .cta {
+  display: inline-block;
+  margin-block: 1.3em .55em;
+  font-size: clamp(16px, 1.35vw, 26px);
+}
+#coco small {display: block; font-size: .8em}
+.coco-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #081544;
+  border: clamp(5px, .55vw, 10px) solid #fff9e7;
+  border-radius: clamp(16px, 1.6vw, 30px);
+  box-shadow: 0 6px #ae6524, var(--shadow);
+}
+.coco-film video:fullscreen {border: none; border-radius: 0}
+@media (max-width: 900px) {
+  #coco {grid-template-columns: minmax(0, 1fr)}
+}
+
+/* One entrance per element. The experience figure is always in normal flow. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 481px) {
+  main .pad .observe:not(.card) {
+    transition:
+      transform .62s cubic-bezier(.2,.78,.25,1),
+      opacity .34s ease-out,
+      clip-path .68s cubic-bezier(.2,.78,.25,1),
+      translate .42s ease-out, scale .42s ease-out, box-shadow .42s;
+  }
+  .pad .observe:not(.shown):not(:focus-within) {
+    transform: var(--entrance, none);
+    clip-path: var(--mask, none);
+  }
+  #projects h2 {
+    --entrance: scale(1.14);
+  }
+  #projects .card:nth-child(even).observe:not(.shown):not(:focus) {
+    transform: translateY(38px) rotate(7deg) scale(.94);
+  }
+
+  /* The window opens sideways while the biography stays in place. */
+  .pad .desk {
+    --mask: inset(0 48% 0 48% round 24px);
+    clip-path: inset(0 0 0 0 round 0);
+  }
+  #skills .skill-art {
+    --entrance: rotate(-8deg) scale(.8);
+    transform-origin: 30% 90%;
+  }
+  #skills .skill-row { --entrance: translateX(5%); }
+  #skills .skill-row:nth-child(even) { --entrance: translateX(-5%); }
+
+  /* Open the film frame like a letterbox. */
+  .pad .coco-film {
+    --mask: inset(47% 0 47% 0);
+    clip-path: inset(-8%);
+  }
+  #leylak .venture-preview {
+    --entrance: perspective(1000px) rotateY(-18deg) rotate(4deg) scale(.92);
+    transform-origin: left center;
+  }
+  #leylak > div:first-child { --entrance: translateX(-8%); }
+
+  .experience .road {
+    --mask: inset(0 99% 0 0);
+    clip-path: inset(-3%);
+  }
+  .experience .india-road { --mask: inset(0 0 0 99%); }
+  .experience .jobs article { --entrance: translateY(16px); }
+  .experience .education { --entrance: scale(.95); }
+
+  #contact .post {
+    --entrance: translateY(12%) rotate(-14deg);
+    transform-origin: 50% 92%;
+  }
+  #contact > div { --entrance: translateY(18px); }
+}
+
+.identity .location {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: none;
+  margin: .62em auto .3em;
+  font-size: clamp(14px, min(1.22vw, 2.1svh), 22px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.location span + span {
+  color: #804225;
+  font-weight: 500;
+  border-left: 1px solid #99501e80;
+  padding-left: .9em;
+  margin-left: .9em;
+}
+@media (max-width: 760px) {
+  .identity .location { flex-direction: column; gap: .12em; font-size: clamp(13px, 3.8vw, 17px); }
+  .location span + span { margin: 0; border: 0; padding: 0; }
 }

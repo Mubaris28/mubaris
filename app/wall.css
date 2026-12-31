@@ -1,0 +1,121 @@
+.wall-title span {
+  display: inline-block;
+  transform-origin: center 85%;
+}
+.hammer { display: none; }
+#wall .card { transform-origin: 50% 0; }
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 481px) {
+  .wall-ready .wall-title:not(.arrived),
+  .wall-ready .card:not(.arrived):not(:focus-visible) { opacity: 0; }
+  #wall .card:focus-visible { animation: none; opacity: 1; }
+  .wall-title.arrived span {
+    animation: jump-in .68s cubic-bezier(.24,.7,.36,1) calc(var(--i) * 48ms) backwards;
+  }
+  #wall .card.arrived {
+    animation: hang 1s var(--cue) backwards;
+  }
+  #wall .card.arrived::before {
+    animation: nail 1s var(--cue) backwards;
+  }
+  #wall .card.arrived .hammer {
+    display: block;
+    position: absolute;
+    z-index: 4;
+    pointer-events: none;
+    left: 50%;
+    top: .3vw;
+    font-size: clamp(10px, 1.18vw, 21px);
+    width: 0;
+    height: 0;
+    perspective: 22em;
+    animation: tap 1s var(--cue) both;
+  }
+  .hammer i { display: block; position: absolute; }
+  .mallet {
+    transform-style: preserve-3d;
+    transform: rotateZ(-48deg) rotateX(-8deg);
+  }
+  .shaft {
+    width: .84em;
+    height: 5.25em;
+    left: -.42em;
+    top: .1em;
+    border-radius: .36em;
+    background: linear-gradient(90deg,#672500,#be5c18 18%,#ffc67b 43%,#de8135 64%,#773008);
+    box-shadow: inset 0 -.18em #723008;
+  }
+  .shaft::after {
+    content: "";
+    position: absolute;
+    inset: 55% -.08em .12em;
+    border-radius: .18em .18em .32em .32em;
+    background: repeating-linear-gradient(10deg,transparent 0 .28em,#35150966 .3em .36em),
+      linear-gradient(90deg,#361708,#a15c29 40%,#5f2e14);
+  }
+  .steel {
+    transform-style: preserve-3d;
+    transform: rotateY(-18deg);
+  }
+  .steel i {
+    width: 1.65em;
+    height: 1.65em;
+    left: -.825em;
+    top: -.825em;
+    border-radius: .14em;
+    background: linear-gradient(130deg,#faf4dd,#978e80 40%,#454444 80%);
+    box-shadow: inset 0 0 0 .06em #ffffff66;
+  }
+  .steel .cap {
+    transform: translateZ(1.4em);
+    background: linear-gradient(120deg,#faf7ea,#a9a59d 42%,#56555a);
+    box-shadow: inset 0 0 0 .11em #dfdacf, inset 0 0 0 .17em #78756c;
+  }
+  .steel .face { transform: translateZ(-1.4em); }
+  .steel .top, .steel .bottom { height: 2.8em; top: -1.4em; }
+  .steel .top { transform: rotateX(90deg) translateZ(.825em); }
+  .steel .bottom { transform: rotateX(-90deg) translateZ(.825em); }
+  .steel .side, .steel .other { width: 2.8em; left: -1.4em; }
+  .steel .side { transform: rotateY(90deg) translateZ(.825em); }
+  .steel .other { transform: rotateY(-90deg) translateZ(.825em); }
+  .arrived .mallet { animation: swing 1s var(--cue) both; }
+  @media (max-width: 760px) {
+    #wall .card.arrived .hammer { top: 3px; font-size: 12px; }
+  }
+}
+
+@keyframes jump-in {
+  0% { opacity: 0; transform: translate(var(--x),var(--y)) rotate(var(--turn)) scale(.4); }
+  30% { opacity: 1; }
+  50% { transform: translateY(.04em) scale(1.2,.73); }
+  70% { transform: translateY(-.23em) rotate(-6deg) scale(.9,1.12); }
+  86% { transform: scale(1.07,.93); }
+  100% { transform: none; }
+}
+@keyframes hang {
+  0% { opacity: 0; transform: translateY(24px) rotate(-9deg) scale(.9); }
+  26% { opacity: 1; transform: rotate(2deg); }
+  42% { transform: none; }
+  46% { transform: scale(.97) rotate(-3deg); }
+  61% { transform: rotate(3deg); }
+  79% { transform: rotate(-1.4deg); }
+  100% { transform: none; }
+}
+@keyframes nail {
+  0%, 23% { opacity: 0; transform: scale(1.6); }
+  35%, 41% { opacity: 1; transform: scale(1.45); }
+  45% { transform: scale(.74); }
+  53% { transform: scale(1.12); }
+  65%, 100% { transform: none; }
+}
+@keyframes swing {
+  0%, 28% { transform: rotateZ(-52deg) rotateX(-68deg); }
+  42% { transform: rotateZ(-48deg) rotateX(-8deg); animation-timing-function: ease-out; }
+  58%, 100% { transform: rotateZ(-54deg) rotateX(-46deg); }
+}
+@keyframes tap {
+  0%, 13% { opacity: 0; transform: translate(2em,-1em); }
+  27% { opacity: 1; transform: translate(.6em,-.45em); animation-timing-function: ease-in; }
+  42%, 47% { opacity: 1; transform: translate(-.4em,.15em); }
+  67%, 100% { opacity: 0; transform: translate(2em,-.75em); visibility: hidden; }
+}

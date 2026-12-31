@@ -69,10 +69,6 @@ h1 span {
   width: min(96vw, 96svh);
   transform-origin: 56.82% 45.65%;
 }
-.landscape picture img {
-  height:auto;
-  width: 100%;
-}
 .screen {
   position: absolute;
   top: 43.8%;
@@ -232,7 +228,6 @@ small {
   width: 100%;
 }
 .jobs {
-  margin-top: -2vw;
   position: relative;
 }
 .education h2 {
@@ -432,17 +427,11 @@ footer h2 {
 .desk span {position:absolute;inset:31% 22% 43% 56%;background:radial-gradient(#ffdd7199,transparent 70%);pointer-events:none}
 .road svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .road path {fill:none;stroke:#ffe69d;stroke-width:12;stroke-linecap:round;stroke-dasharray:30 1200;filter:drop-shadow(0 0 6px #ff9922)}
-.jobs {margin-top:-.8vw}
+.road + .jobs {margin-top:clamp(24px, 3vw, 46px)}
 .jobs article p,.columns article p {margin-bottom:0}
 .card:before {z-index:1;left:50%;translate:-50% 0;width:clamp(8px,1.3vw,22px);height:auto;aspect-ratio:1;top:-.35vw}
 .card span {text-wrap:balance}
-.breeze {display:none}
 @media(prefers-reduced-motion:no-preference) {
- .landscape picture img {clip-path:polygon(0 34%,14% 34%,18% 26%,29% 26%,34% 20%,34% 0,69% 0,69% 20%,78% 18%,84% 20%,86% 27%,100% 27%,100% 100%,0 100%)}
- .breeze,.breeze img {display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
- .west {clip-path:polygon(0 0,34% 0,34% 21%,29% 27%,18% 27%,14% 35%,0 35%);transform-origin:18% 28%;animation:wind 4s ease-in-out infinite alternate}
- .east {clip-path:polygon(69% 0,100% 0,100% 28%,86% 28%,84% 21%,78% 19%,69% 21%);transform-origin:80% 22%;animation:wind 3.1s -2s ease-in-out infinite alternate-reverse}
- .tide {clip-path:polygon(36% 78%,45% 74%,61% 80%,47% 84%,36% 84%);animation:current 3s ease-in-out infinite alternate}
 
 
  .desk span {animation:light 3s ease-in-out infinite alternate}
@@ -454,11 +443,7 @@ footer h2 {
  .card.observe:not(.shown):not(:focus) {transform:translateY(38px) rotate(-7deg) scale(.94)}
  .card.shown:hover,.card.shown:focus-visible {transition-delay:0s}
  .card:hover img {transform:scale(1.035)}
- article {transition:translate .35s}
- article:hover {translate:0 -5px}
 }
-@keyframes wind {from{transform:skewX(-3deg)}to{transform:skewX(3deg)}}
-@keyframes current {from{transform:translateX(-.18%);opacity:.72}to{transform:translateX(.25%);opacity:1}}
 
 
 @keyframes travel {to{stroke-dashoffset:-1230}}
@@ -473,7 +458,6 @@ footer h2 {
 }
 @media(prefers-reduced-motion:reduce){.road svg{display:none}}
 
-.breeze[hidden] {display:none}
 
 
 
@@ -512,21 +496,8 @@ footer h2 {
 @media(prefers-reduced-motion:no-preference){#wall {scroll-behavior:smooth}}
 
 .landscape {will-change:transform}
-.landscape.busy .breeze {display:none}
-.landscape.busy picture img {clip-path:none}
-.landscape picture {display:block;aspect-ratio:3/2}
-.landscape picture img {
-  width:3072px;
-  max-width:none;
-  transform-origin:0 0;
-  transform:scale(var(--island-scale,1));
-  will-change:transform;
-}
-.landscape:not([style]) picture img {width:100%;transform:none}
 
 .flying {width:clamp(1200px,90vw,1640px)}
-.landscape picture img {position:absolute;left:0;top:0}
-.landscape picture {width:100%}
 
 .bio p {line-height:1.58;max-width:52ch}
 #about .years {display:flex;align-items:baseline;flex-wrap:wrap;gap:.24em;font-size:clamp(19px,1.75vw,32px)}
@@ -534,7 +505,7 @@ footer h2 {
 .years span{font-family:"Inter Tight Variable",sans-serif;font-size:.78em;font-weight:600;letter-spacing:0}
 @media(max-width:760px){#about .years{justify-content:center;text-align:center}.years span{flex-basis:100%}.contacts a[href^="mailto:"]{font-size:min(4.7vw,22px)}}
 .internTitle {font-size:clamp(28px,3.5vw,64px);margin:1.5em 0 .75em;text-align:center}
-.jobs.internships {margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw}
+.jobs.internships {grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw}
 .jobs header div,.jobs small {display:block;margin-top:.25em}
 .jobs p {line-height:1.5}
 @media(max-width:900px){
