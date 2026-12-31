@@ -27,22 +27,66 @@ const skills = [
     "GitHub, wireframing, Auto Layout, UI/UX design, deployment and maintenance",
   ],
 ];
+const internships = [
+  [
+    "Parel Creative",
+    "UI/UX Developer",
+    "Ernakulam, Kerala, India",
+    "Apr 2023 – Jul 2023",
+    "I worked on web interfaces using Figma and HTML5.",
+  ],
+  [
+    "Shiash Info Solutions Private Limited",
+    "Python Developer",
+    "Chennai, India",
+    "Sep 2022 – Nov 2022",
+    "I worked with Python on the back end and gained experience in front-end web development.",
+  ],
+  [
+    "One Team Solutions Edtech Pvt Ltd",
+    "Python Full-Stack Developer",
+    "Kochi, Kerala, India",
+    "Aug 2022 – Nov 2022",
+    "I learned how a web interface connects to a Python back end.",
+  ],
+];
+
 const jobs = [
   [
     "Flash Communications Ltd",
-    "Full Stack Developer",
+    "Full Stack Developer · Full Stack Engineer",
     "Mauritius",
     "Apr 2025 – Present",
-    "I build and maintain production websites, internal tools and mobile apps for Flash Group companies. I integrate REST APIs, authentication and real-time features, and build Node.js services.",
+    "I build landing pages, client sites and internal tools for Flash Group with React, Next.js and Node.js. I also develop iOS and Android apps with React Native and Expo, connecting them to REST APIs for sign-in, push notifications and real-time updates.",
   ],
   [
     "Smart Strong Solutions",
-    "UI/UX Developer",
+    "UI/UX Developer · Interface Specialist",
     "Dubai, UAE",
     "Jul 2023 – Jul 2024",
     "I translated Figma layouts into responsive React interfaces, supported SQL-backed features and worked with stakeholders on revisions.",
   ],
 ];
+
+function ExperienceCards({ roles, internships = false }) {
+  return (
+    <div className={internships ? "jobs internships" : "jobs"}>
+      {roles.map(([company, title, place, date, description]) => (
+        <article className="rise" key={company}>
+          <header>
+            <b>{company}</b>
+            <div>{title}</div>
+            <div>{place}</div>
+            <small>
+              {date} · {internships ? "Internship" : "Full-time"}
+            </small>
+          </header>
+          <p>{description}</p>
+        </article>
+      ))}
+    </div>
+  );
+}
 
 export default function Home() {
   const [selected, select] = useState(1);
@@ -180,24 +224,25 @@ export default function Home() {
           <h3>My path from Kerala to Mauritius</h3>
           <p>
             I’m Muhammed, an Indian full-stack developer from Ernakulam, Kerala.
-            I started my career in Dubai, turning Figma designs into responsive
-            websites. Today I live in Quatre Bornes, Mauritius, and build web
-            and mobile apps at Flash Communications.
+            I started with Python internships in Kochi and Chennai, then
+            explored UI/UX at Parel Creative in Ernakulam. In Dubai, I brought
+            those skills together by turning Figma designs into responsive
+            websites at Smart Strong Solutions.
           </p>
           <p>
-            I still notice the small details first. Can someone find a product
-            on a phone? Does a form explain what went wrong? I work with
-            designers and marketing teams to answer those questions, then build
-            the React interfaces and Node.js services behind them.
+            Today I live in Quatre Bornes, Mauritius. At Flash Communications, I
+            work with designers and marketing teams on everything from campaign
+            pages to mobile apps. I also co-founded Leylak Tech in July 2026.
           </p>
           <p>
-            My work continues after launch. I maintain the sites, build internal
-            tools for the team and bring the same attention to mobile apps with
-            React Native.
+            I care about the moments when someone might get stuck. Can they find
+            a product on a phone? If a form fails, does it tell them how to fix
+            it? Those questions guide my work from the first Figma layout
+            through launch and ongoing updates.
           </p>
         </div>
         <div className="years rise">
-          <strong>3</strong> years<span> in web and mobile development</span>
+          <strong>3+</strong> years<span> in web and mobile development</span>
         </div>
       </section>
       <section className="pad skills">
@@ -216,23 +261,25 @@ export default function Home() {
       </section>
       <section className="pad experience" id="experience">
         <h2 className="rise">Experience</h2>
+        <article className="founder rise">
+          <header>
+            <b>Leylak Tech</b>
+            Co-Founder · Self-employed
+            <br />
+            Mauritius · Jul 2026 – Present
+          </header>
+          <p>
+            I co-founded Leylak Tech in Mauritius. Our studio works on web and
+            mobile applications, AI and automation.
+          </p>
+          <a className="cta" href="https://www.leylak.tech/">
+            Visit Leylak Tech ↗
+          </a>
+        </article>
         <Road />
-        <div className="jobs">
-          {jobs.map(([company, title, place, date, description]) => (
-            <article className="rise" key={company}>
-              <header>
-                <b>{company}</b>
-                <small>
-                  {title}
-                  <br />
-                  {place}
-                </small>
-                <small>{date}</small>
-              </header>
-              <p>{description}</p>
-            </article>
-          ))}
-        </div>
+        <ExperienceCards roles={jobs} />
+        <h3 className="internTitle rise">Internships in India</h3>
+        <ExperienceCards roles={internships} internships />
         <div className="education rise">
           <div>
             <h2 className="rise">Education</h2>
