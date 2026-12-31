@@ -1,0 +1,345 @@
+/* Shared reading width and gutters */
+main {
+  --gutter: max(6vw, (100% - 1180px)/2);
+  --space: clamp(42px, 5.4vw, 84px);
+  font-size: clamp(16px, 1.15vw, 18px);
+  line-height: 1.52;
+}
+.pad {
+  padding: var(--space) var(--gutter);
+}
+h2 {
+  font-size: clamp(38px, 4.8vw, 72px);
+}
+.bio h2,
+.caption h2,
+.education h2 {
+  font-size: clamp(24px, 2.25vw, 34px);
+}
+.bio h3 {
+  font-size: clamp(30px, 2.85vw, 44px);
+  text-wrap: balance;
+}
+#about .years {
+  font-size: clamp(18px, 1.5vw, 23px);
+  margin-top: 0.5em;
+}
+#about .years strong {
+  color: #994015;
+}
+.caption h3 {
+  font-size: clamp(34px, 4.2vw, 68px);
+  text-wrap: balance;
+}
+#projects {
+  padding-top: clamp(18px, 2.4vw, 36px);
+}
+#projects h2 {
+  margin-bottom: 0.8em;
+}
+.gallery {
+  gap: clamp(28px, 4vw, 56px) clamp(16px, 2.25vw, 36px);
+}
+.card {
+  padding: clamp(9px, 1vw, 15px);
+}
+.card span {
+  font-size: clamp(15px, 1.45vw, 22px);
+}
+.venture {
+  margin: 0;
+  padding-block: var(--space);
+  gap: clamp(32px, 5vw, 80px);
+}
+.venture h2 {
+  font-size: clamp(38px, 4.7vw, 70px);
+}
+.jobs,
+.education {
+  gap: clamp(16px, 2.4vw, 36px);
+}
+article,
+.education > div {
+  padding: clamp(20px, 2.1vw, 34px);
+}
+header b,
+.education b {
+  font-size: clamp(22px, 1.75vw, 28px);
+}
+.jobs small {
+  font-size: 0.91em;
+  color: #804225;
+}
+.company-logo {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.3em;
+}
+.company-logo img {
+  object-fit: contain;
+  object-position: left;
+  width: 100%;
+  height: 100%;
+  max-width: 172px;
+}
+.company-logo img[src$="shiash.png"] {
+  max-width: 150px;
+}
+.company-logo img[src$="parel.png"] {
+  max-width: 160px;
+}
+.internships header b {
+  font-size: clamp(21px, 1.65vw, 26px);
+}
+footer h2 {
+  font-size: clamp(52px, 6vw, 92px);
+}
+footer .post {
+  max-width: 340px;
+}
+@media (min-width: 761px) {
+  h1 {
+    width: min(82vw, 116svh, 1160px);
+  }
+  .identity b {
+    font-size: min(3.25vw, 4.3svh, 48px);
+  }
+  .landscape {
+    width: min(83vw, 91svh, 1020px);
+  }
+  nav {
+    width: min(78vw, 108svh, 1080px);
+    font-size: clamp(22px, min(2.35vw, 3.4svh), 36px);
+  }
+  .contacts a:nth-child(-n + 3) {
+    font-size: clamp(17px, 1.42vw, 23px);
+  }
+}
+/* The screen is registered against the 1536 x 1024 island master. */
+.scene::after {
+  content: "";
+  display: block;
+  height: var(--tail, 0px);
+  pointer-events: none;
+}
+.scene {
+  margin-bottom: calc(-1 * var(--tail, 0px));
+}
+.screen {
+  left: 54.88%;
+  top: 43.89%;
+  width: 3.81%;
+  aspect-ratio: 1.82;
+  transform: rotate(-1.5deg) skewX(2.6deg);
+}
+.flying,
+.target {
+  border: none;
+  border-radius: clamp(8px, 1.1vw, 18px);
+}
+.flying {
+  box-shadow: none;
+  max-width: none;
+}
+.target {
+  box-shadow:
+    0 0 0 6px #fff3ce,
+    0 10px 0 #ae6524,
+    var(--shadow);
+}
+#work {
+  min-height: 0;
+  padding: clamp(42px, 8svh, 96px) var(--gutter) clamp(30px, 4vw, 56px);
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 481px) {
+  #work {
+    margin-top: 50svh;
+  }
+}
+.feature {
+  gap: clamp(32px, 4.6vw, 76px);
+}
+/* Skills index */
+.skills {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 7%;
+  align-items: center;
+}
+.skill-art h2 {
+  margin: 0 0 0.45em;
+}
+.skill-art img {
+  width: 100%;
+  height: auto;
+}
+.skills dl,
+.skills dd {
+  margin: 0;
+}
+.skill-row {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 4%;
+  border-top: 1px solid #873c1b50;
+  padding: 1.1em 0;
+  align-items: baseline;
+}
+.skill-row:last-child {
+  border-bottom: 1px solid #873c1b50;
+}
+.skill-row dt {
+  font:
+    900 clamp(20px, 1.65vw, 26px)/1.1 Fraunces,
+    Georgia,
+    serif;
+  letter-spacing: -0.035em;
+}
+.skill-row dd {
+  font-size: 0.96em;
+  line-height: 1.55;
+  max-width: 50ch;
+}
+@media (max-width: 1000px) {
+  .skills {
+    grid-template-columns: 28% 1fr;
+    gap: 5%;
+  }
+  .skill-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .jobs.internships {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  main {
+    --gutter: 6vw;
+  }
+  .skills {
+    display: block;
+  }
+  .skill-art {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .skill-art h2 {
+    margin: 0;
+  }
+  .skill-art img {
+    width: 39%;
+    max-width: 154px;
+  }
+  #projects h2 {
+    margin-bottom: 0;
+  }
+  .venture {
+    padding-inline: var(--gutter);
+  }
+  .feature {
+    gap: 32px;
+  }
+  .caption h3 {
+    font-size: clamp(36px, 9.5vw, 54px);
+  }
+  .company-logo {
+    height: 64px;
+    margin-bottom: 18px;
+  }
+  .company-logo img {
+    max-width: 135px;
+  }
+  #about .years {
+    align-self: start;
+  }
+  .contacts a:nth-child(-n + 3) {
+    font-size: clamp(14px, 4.6vw, 19px);
+  }
+}
+/* Translate is independent of the entrance and hover transforms. */
+@keyframes drift {
+  from {
+    translate: 0 var(--depth, 18px);
+  }
+  to {
+    translate: 0 calc(-1 * var(--depth, 18px));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skill-row dt,
+  .company-logo img,
+  .skill-art img,
+  .post,
+  .contacts a,
+  .venture-preview img,
+  .cta,
+  .more,
+  .desk,
+  .road {
+    transition:
+      transform 0.42s ease,
+      rotate 0.5s ease,
+      color 0.25s ease;
+  }
+  .skill-row:hover dt {
+    transform: translateX(6px);
+    color: #a54213;
+  }
+  .internships article:hover img,
+  .venture-preview:hover img,
+  .desk:hover,
+  .road:hover {
+    transform: scale(1.025);
+  }
+  .skill-art:hover img {
+    transform: rotate(-4deg) scale(1.04);
+  }
+  .contacts a:hover,
+  .post:hover,
+  .cta:hover,
+  .more:hover {
+    transform: translateY(-4px);
+  }
+  .skill-row:nth-child(even) {
+    transition-delay: 65ms;
+  }
+  .venture-preview.observe:not(.shown) {
+    transform: translateY(30px) rotate(3deg);
+  }
+  .internships article:nth-child(2) {
+    transition-delay: 70ms;
+  }
+  .internships article:nth-child(3) {
+    transition-delay: 140ms;
+  }
+  @supports (animation-timeline: view()) {
+    .desk,
+    .skill-art img,
+    .venture-preview,
+    .road,
+    .post,
+    .company-logo img,
+    .card img {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    .road {
+      --depth: 9px;
+    }
+    .skill-art img {
+      --depth: 26px;
+    }
+    .company-logo img,
+    .card img {
+      --depth: 5px;
+    }
+    .card:nth-child(even) img {
+      --depth: -4px;
+    }
+  }
+}

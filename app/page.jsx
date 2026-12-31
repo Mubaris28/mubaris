@@ -7,24 +7,22 @@ import { Desk, Road, Post } from "./Artwork";
 
 const skills = [
   [
-    "Web",
-    "React, Next.js",
-    "JavaScript ES6+, JSX, HTML5, CSS3, Sass, Bootstrap, jQuery and responsive design",
+    "Front end",
+    "React, Next.js, JavaScript (ES6+), JSX, HTML5, CSS3, Sass, Bootstrap and jQuery",
   ],
   [
     "Mobile",
-    "React Native, Expo",
-    "Android and iOS, authentication and real-time features",
+    "React Native and Expo for iOS and Android, push notifications and real-time updates",
+  ],
+  ["Back end", "Node.js, Python, Django, REST APIs and authentication"],
+  ["Databases", "SQL, MySQL and PostgreSQL"],
+  [
+    "Design & delivery",
+    "Figma, wireframing, Auto Layout, responsive UI design, Git, GitHub, deployment and maintenance",
   ],
   [
-    "Backend",
-    "Node.js, Django, SQL",
-    "Python, REST APIs, MySQL and PostgreSQL",
-  ],
-  [
-    "Tools",
-    "Git, Figma",
-    "GitHub, wireframing, Auto Layout, UI/UX design, deployment and maintenance",
+    "Creative production",
+    "AI-assisted video production, animation and 3D mascot design",
   ],
 ];
 const leylak = projects.find((project) => project.name === "Leylak Tech");
@@ -36,6 +34,7 @@ const internships = [
     "Ernakulam, Kerala, India",
     "Apr 2023 – Jul 2023",
     "I worked on web interfaces using Figma and HTML5.",
+    "parel",
   ],
   [
     "Shiash Info Solutions Private Limited",
@@ -43,6 +42,7 @@ const internships = [
     "Chennai, India",
     "Sep 2022 – Nov 2022",
     "I worked with Python on the back end and gained experience in front-end web development.",
+    "shiash",
   ],
   [
     "One Team Solutions Edtech Pvt Ltd",
@@ -50,6 +50,7 @@ const internships = [
     "Kochi, Kerala, India",
     "Aug 2022 – Nov 2022",
     "I learned how a web interface connects to a Python back end.",
+    "oneteam",
   ],
 ];
 
@@ -73,8 +74,17 @@ const jobs = [
 function ExperienceCards({ roles, internships = false }) {
   return (
     <div className={internships ? "jobs internships" : "jobs"}>
-      {roles.map(([company, title, place, date, description]) => (
+      {roles.map(([company, title, place, date, description, logo]) => (
         <article className="rise" key={company}>
+          {logo && (
+            <div className="company-logo">
+              <img
+                loading="lazy"
+                src={basePath + "/studio/" + logo + ".png"}
+                alt={company + " logo"}
+              />
+            </div>
+          )}
           <header>
             <b>{company}</b>
             <div>{title}</div>
@@ -223,30 +233,50 @@ export default function Home() {
         <Desk />
         <div className="bio rise">
           <h2 className="rise">About</h2>
-          <h3>My path from Kerala to Mauritius</h3>
+          <h3>Full-stack development across web and mobile</h3>
           <p>
-            I’m Muhammed, an Indian full-stack developer from Ernakulam, Kerala.
-            I started with Python internships in Kochi and Chennai, then
-            explored UI/UX at Parel Creative in Ernakulam. In Dubai, I brought
-            those skills together by turning Figma designs into responsive
-            websites at Smart Strong Solutions.
+            I’m Muhammed Mubaris, a full-stack developer from Ernakulam, Kerala,
+            now based in Quatre Bornes, Mauritius. I build client websites,
+            internal tools and mobile apps at Flash Communications.
           </p>
           <p>
-            Today I live in Quatre Bornes, Mauritius. At Flash Communications, I
-            work with designers and marketing teams on everything from campaign
-            pages to mobile apps. I also co-founded{" "}
-            <a href="#leylak">Leylak Tech</a> in July 2026.
+            My background in Python and UI design shapes how I work. I take a
+            product from its first Figma layouts through React and Next.js
+            development, API integration, testing and release. For mobile, I use
+            React Native and Expo to deliver apps for iOS and Android.
           </p>
           <p>
-            I care about the moments when someone might get stuck. Can they find
-            a product on a phone? If a form fails, does it tell them how to fix
-            it? Those questions guide my work from the first Figma layout
-            through launch and ongoing updates.
+            After working in India and Dubai, I moved to Mauritius, where I also
+            co-founded <a href="#leylak">Leylak Tech</a>.
           </p>
         </div>
         <div className="years rise">
-          <strong>3+</strong> years<span> in web and mobile development</span>
+          <strong>3+</strong> years of professional experience
         </div>
+      </section>
+      <section
+        id="skills"
+        className="pad skills"
+        aria-labelledby="skills-title"
+      >
+        <div className="skill-art rise">
+          <h2 id="skills-title">Skills</h2>
+          <img
+            src={basePath + "/studio/filmmaker.webp"}
+            alt="A miniature hermit crab with a movie camera and clapperboard"
+            width="800"
+            height="800"
+            loading="lazy"
+          />
+        </div>
+        <dl>
+          {skills.map(([name, detail]) => (
+            <div key={name} className="skill-row rise">
+              <dt>{name}</dt>
+              <dd>{detail}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
       <section
         id="leylak"
@@ -277,20 +307,7 @@ export default function Home() {
           />
         </div>
       </section>
-      <section className="pad skills">
-        <h2 className="rise">Skills</h2>
-        <div className="columns">
-          {skills.map(([name, short, long]) => (
-            <article className="rise" key={name}>
-              <header>
-                <b>{name}</b>
-                <small>{short}</small>
-              </header>
-              <p>{long}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+
       <section className="pad experience" id="experience">
         <h2 className="rise">Experience</h2>
         <Road />

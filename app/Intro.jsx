@@ -5,7 +5,7 @@ import useScene from "./useScene";
 
 export default function Intro({ project }) {
   const ref = useRef(null);
-  useScene(ref, project.id, true);
+  useScene(ref, project.id);
   return (
     <div className="scene" ref={ref}>
       <div className="stage">
@@ -56,7 +56,6 @@ export default function Intro({ project }) {
               ))}
             </div>
             <img
-              data-source=""
               className="screen"
               src={`${basePath}/retina/${project.id}.jpg.webp`}
               alt=""
@@ -73,6 +72,7 @@ export default function Intro({ project }) {
         </div>
         <img
           className="flying"
+          aria-hidden="true"
           alt=""
           src={project.image}
           srcSet={`${basePath}/retina/${project.id}.jpg.webp 2x`}

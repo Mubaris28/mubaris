@@ -1,6 +1,7 @@
 import "@fontsource-variable/inter-tight";
 import "./base.css";
 import "./theme.css";
+import "./portfolio.css";
 export const metadata = {
   icons: { icon: "data:," },
   title: "Muhammed Mubaris — Full Stack Developer",
