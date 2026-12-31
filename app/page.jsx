@@ -110,8 +110,8 @@ export default function Home() {
     const stride = wall.children[1].offsetLeft - wall.children[0].offsetLeft;
     wall.scrollTo({ left: stride * index });
   }
-  const [expanded, expand] = useState(false);
-  useProjectWall(expanded, mobile);
+  const [secondPage, setSecondPage] = useState(false);
+  useProjectWall(secondPage, mobile);
   useEffect(() => {
     const observer = new IntersectionObserver(
       (items) => {
@@ -129,7 +129,7 @@ export default function Home() {
       el.classList.add("observe");
     });
     return () => observer.disconnect();
-  }, [expanded, mobile]);
+  }, [secondPage, mobile]);
   return (
     <main id="top">
       <a className="skip" href="#projects">
@@ -153,7 +153,7 @@ export default function Home() {
             );
           }}
         >
-          {order.slice(0, mobile || expanded ? 15 : 12).map((id) => {
+          {(mobile ? order : order.slice(secondPage ? 8 : 0, secondPage ? 16 : 8)).map((id) => {
             const p = projects[id];
             return (
               <a
@@ -205,24 +205,14 @@ export default function Home() {
         </div>
         <button
           className="more"
-          aria-expanded={expanded}
+          aria-label={secondPage ? "Previous 8 projects" : "Next 7 projects"}
           aria-controls="wall"
           onClick={() => {
-            expand(!expanded);
-            requestAnimationFrame(() => {
-              if (expanded)
-                document
-                  .querySelector(".more")
-                  .scrollIntoView({ block: "center" });
-              else
-                document
-                  .querySelector(".card:nth-child(13)")
-                  ?.scrollIntoView({ block: "center" });
-            });
+            setSecondPage(!secondPage);
+            document.getElementById("wall").scrollIntoView({ block: "start", behavior: "instant" });
           }}
         >
-          {expanded ? "Show fewer projects" : "Show 3 more projects"}{" "}
-          <span aria-hidden>→</span>
+          {secondPage ? "← Previous 8 projects" : "Next 7 projects →"}
         </button>
         <a className="github-profile" href={githubProfile} target="_blank" rel="noopener noreferrer">
           View my GitHub profile <span aria-hidden="true">↗</span>

@@ -1,3 +1,9 @@
+#projects { padding-top: clamp(88px, 17svh, 200px); }
+#wall { scroll-margin-top: clamp(46px, 10svh, 104px); }
+#projects .wall-title { margin-bottom: 1.15em; }
+@media (max-width: 760px) {
+  #projects .wall-title { margin-bottom: .45em; }
+}
 .wall-title span {
   display: inline-block;
   transform-origin: center 85%;
@@ -7,16 +13,16 @@
 
 @media (prefers-reduced-motion: no-preference) and (min-height: 481px) {
   .wall-ready .wall-title:not(.arrived),
-  .wall-ready .card:not(.arrived):not(:focus-visible) { opacity: 0; }
-  #wall .card:focus-visible { animation: none; opacity: 1; }
+  .wall-ready #wall .card:not(.arrived):not(:focus-visible) { opacity: 0; pointer-events: none; }
+  #wall .card.arrived:focus-visible { animation: none; opacity: 1; }
   .wall-title.arrived span {
-    animation: jump-in .68s cubic-bezier(.24,.7,.36,1) calc(var(--i) * 48ms) backwards;
+    animation: jump-in 1.18s cubic-bezier(.24,.7,.36,1) calc(var(--i) * 86ms) backwards;
   }
   #wall .card.arrived {
-    animation: hang 1s var(--cue) backwards;
+    animation: hang 1.45s var(--cue) backwards;
   }
   #wall .card.arrived::before {
-    animation: nail 1s var(--cue) backwards;
+    animation: nail 1.45s var(--cue) backwards;
   }
   #wall .card.arrived .hammer {
     display: block;
@@ -29,7 +35,7 @@
     width: 0;
     height: 0;
     perspective: 22em;
-    animation: tap 1s var(--cue) both;
+    animation: tap 1.45s var(--cue) both;
   }
   .hammer i { display: block; position: absolute; }
   .mallet {
@@ -78,7 +84,7 @@
   .steel .side, .steel .other { width: 2.8em; left: -1.4em; }
   .steel .side { transform: rotateY(90deg) translateZ(.825em); }
   .steel .other { transform: rotateY(-90deg) translateZ(.825em); }
-  .arrived .mallet { animation: swing 1s var(--cue) both; }
+  .arrived .mallet { animation: swing 1.45s var(--cue) both; }
   @media (max-width: 760px) {
     #wall .card.arrived .hammer { top: 3px; font-size: 12px; }
   }
@@ -93,8 +99,8 @@
   100% { transform: none; }
 }
 @keyframes hang {
-  0% { opacity: 0; transform: translateY(24px) rotate(-9deg) scale(.9); }
-  26% { opacity: 1; transform: rotate(2deg); }
+  0% { opacity: 0; pointer-events: none; transform: translateY(24px) rotate(-9deg) scale(.9); }
+  26% { opacity: 1; pointer-events: auto; transform: rotate(2deg); }
   42% { transform: none; }
   46% { transform: scale(.97) rotate(-3deg); }
   61% { transform: rotate(3deg); }

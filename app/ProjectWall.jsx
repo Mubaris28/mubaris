@@ -29,34 +29,37 @@ export function Hammer() {
   );
 }
 
-export function useProjectWall(expanded, mobile) {
-  const titleStart = useRef(0);
+export function useProjectWall(secondPage, mobile) {
+  const titleStart = useRef(-Infinity);
   useEffect(() => {
     const section = document.getElementById("projects");
     const title = section.querySelector("h2");
     const cards = Array.from(section.querySelectorAll(".card"));
+    // Preserve the beat across rows even when they enter in separate frames.
+    let nextPoster = 0;
+    const threshold = mobile ? .45 : .22;
     const observer = new IntersectionObserver(entries => {
-      let rowStart;
-      for (const entry of entries) {
-        if (!entry.isIntersecting || entry.intersectionRatio < .12) continue;
-        const el = entry.target;
-        if (el === title) titleStart.current = performance.now();
-        else {
-          const index = cards.indexOf(el);
-          const row = Math.floor(index / 4);
-          rowStart ??= row;
-          const stagger = mobile ? 0 : (index % 4) * 145 + (row - rowStart) * 220;
-          const wait = Math.max(0, titleStart.current + 590 - performance.now());
-          el.style.setProperty("--cue", wait + stagger + "ms");
-        }
-        el.classList.add("arrived");
-        observer.unobserve(el);
+      const now = performance.now();
+      const visible = entries.filter(entry => entry.intersectionRatio >= threshold);
+      if (visible.some(entry => entry.target === title)) {
+        titleStart.current = now;
+        title.classList.add("arrived");
+        observer.unobserve(title);
       }
-    }, { threshold: [.12] });
+      const incoming = new Set(visible.map(entry => entry.target));
+      for (const card of cards) {
+        if (!incoming.has(card)) continue;
+        const start = Math.max(now, titleStart.current + 1740, nextPoster);
+        card.style.setProperty("--cue", (start - now) + "ms");
+        card.classList.add("arrived");
+        if (!mobile) nextPoster = start + 870;
+        observer.unobserve(card);
+      }
+    }, { threshold, rootMargin: "0px 0px -8% 0px" });
     section.classList.add("wall-ready");
     for (const el of [title, ...cards]) {
       if (!el.classList.contains("arrived")) observer.observe(el);
     }
     return () => observer.disconnect();
-  }, [expanded, mobile]);
+  }, [secondPage, mobile]);
 }
